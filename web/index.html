@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffebc5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Golden Retriever</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#432d24;font:16px system-ui;user-select:none;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+header,nav{position:absolute;left:0;right:0;text-align:center}
+header{top:max(6vh,env(safe-area-inset-top));pointer-events:none}
+button{cursor:pointer;font:600 15px system-ui;border:0;background:transparent;color:inherit;padding:13px 18px;border-radius:26px}
+header button{font:normal clamp(32px,5vw,64px) Georgia;pointer-events:auto;padding:0 12px;letter-spacing:-.04em}
+p{margin:8px 0;font-size:14px}
+nav{bottom:max(4vh,env(safe-area-inset-bottom));width:max-content;margin:auto;background:#fff8e8;border-radius:40px;padding:5px;box-shadow:0 4px #63392345}
+nav button:hover,nav button:focus-visible{background:#ffdf97}
+dialog{background:#fff7e6;color:inherit;border:none;border-radius:24px;padding:26px}
+input{display:block;width:100%;font:inherit;margin:16px 0;padding:12px;border-radius:10px;border:1px solid #d8b684}
+dialog button:last-child{background:#345545;color:white}
+.desktop header,.desktop nav{display:none}
+@media(max-width:420px){button{padding:12px}}
+</style></head><body>
+<canvas aria-label="Golden retriever dog. Tap to pet or tap the ground to call."></canvas>
+<header><button id="title" aria-label="Name your dog">Golden Retriever</button><p id="hint">Tap your dog to say hello</p></header>
+<nav><button data-act="call">Come here</button><button data-act="paw">Paw</button><button data-act="fetch">Fetch</button><button id="nap" data-act="nap">Nap</button></nav>
+<dialog><form method="dialog"><label>What would you like to call your dog?<input maxlength="24" placeholder="Leave blank for now" autocomplete="off"></label><p>Saved only on this device.</p><button value="cancel" type="button">Cancel</button><button>Save</button></form></dialog>
+<script src="retriever.js"></script><script src="app.js"></script></body></html>
+
