@@ -1,5 +1,5 @@
-const cacheName='retriever-v1'
-self.oninstall=e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','./app.js','./retriever.js','./icon.png','./manifest.webmanifest'])).then(()=>self.skipWaiting()))
+const cacheName='golden-hour-v2'
+self.oninstall=e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','./app.js','./life.js','./retriever.js','./icon.png','./manifest.webmanifest'])).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(self.clients.claim())
 self.onfetch=e=>{
  const r=e.request
@@ -8,7 +8,7 @@ self.onfetch=e=>{
   const c=await caches.open(cacheName)
   try{
    const result=await fetch(r,{cache:'no-cache'})
-   if(result.ok)await c.put(r,result.clone())
+   if(result.ok)await c.put(r,result.clone()).catch(()=>{})
    if(result.ok)return result
    return await c.match(r)||result
   }catch{return await c.match(r)||Response.error()}

@@ -1,16 +1,14 @@
-# Golden Retriever
+# Golden Hour
 
-An unnamed adult golden retriever for macOS and iPad. [Open the installation page](https://surendhargn.github.io/golden-retriever/).
+[Mac ZIP](https://github.com/SurendharGN/golden-retriever/releases/latest/download/Golden-Hour-Mac.zip) · [iPad setup card](https://github.com/SurendharGN/golden-retriever/releases/latest/download/Golden-Hour-iPad.zip) · [Open on iPad](https://surendhargn.github.io/golden-retriever/web/)
 
-The golden walks, sniffs, watches, bows, retrieves a ball, offers a paw and rests after inactivity. Tap the dog to pet, tap the meadow to call, or use the controls. The last place you petted the dog is remembered. On Mac use the menu bar dog and click the desktop dog to pet.
+On Mac, unzip the universal app and move it into Applications. The build uses an ad-hoc signature and has no Apple notarization. On iPad open the app in Safari, choose Share → Add to Home Screen, enable Open as Web App and tap Add. It runs in its own window.
 
-The meadow title accepts an optional name. This and the resting spot use device-local storage. No account, shared network, analytics or cloud memory is required. GitHub hosts the app and receives normal web requests.
+Pet the retriever, watch her chase leaves or start a game of fetch. On desktop you can pick her up and throw her. On iPad tap the meadow to call her. Her name and favorite spot are local to each device.
 
-## Development
+## Publishing
 
-Use Node.js and run `npm test`. To run the desktop host, use `npm install` then `npm start`. The host uses the published meadow with a transparent background and the bundled web folder as an offline fallback. Serve web/ locally with any static server for artwork development.
+Run `node test.cjs` and test the preview before release. Push approved changes under web/ to main. Pages serves the repository root and forwards the root URL straight to the app. The clients compare the HTML, scripts and manifest on focus, on reconnection and every three minutes while running. Updates need an internet connection and may be delayed by caches. The Mac app bundles a fallback copy. The iPad app caches the meadow after its first online visit.
 
-Push tested web changes to main. GitHub Pages serves the repository root. Clients compare the meadow HTML, behavior and sprite scripts every three minutes and on focus. Network and CDN caching can delay updates. The Mac launcher and native host need a new download for native changes. To package a release, run `git archive --format=zip --prefix=Golden-Retriever/ -o Golden-Retriever-Mac.zip HEAD Start.command mac web package.json LICENSE` and attach the archive to a GitHub release.
-
-The Mac kit downloads the matching Electron runtime, verifies its checksum and builds an ad-hoc signed app locally. It is not Apple notarized. iPad runs the standalone meadow within its own window.
+For native changes, run the Golden Hour workflow on main. It builds and publishes both ZIPs. New native functionality requires installing the new Mac build. No private signing credentials are included.
 

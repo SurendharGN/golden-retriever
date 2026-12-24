@@ -1,6 +1,10 @@
 const {ipcRenderer,contextBridge}=require('electron')
 contextBridge.exposeInMainWorld('companion',{
- position:n=>ipcRenderer.send('position',n),
+ hold:active=>ipcRenderer.send('hold',active),
+ menu:()=>ipcRenderer.send('pet-menu'),
+ freePlay:true,
+ position:(n,y)=>ipcRenderer.send('position',n,y),
  onAction:fn=>ipcRenderer.on('action',(_,a)=>fn(a)),
- onActivity:fn=>ipcRenderer.on('activity',()=>fn())
+ onSize:fn=>ipcRenderer.on('size',(_,n)=>fn(n)),
+ onActivity:fn=>ipcRenderer.on('activity',(_,x,y)=>fn(x,y))
 })

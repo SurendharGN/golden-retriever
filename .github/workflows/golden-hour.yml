@@ -1,0 +1,43 @@
+name: Golden Hour
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gift:
+    runs-on: macos-15
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Test and package one universal application
+        run: |
+          node test.cjs
+          mkdir bundle
+          cp -R mac web LICENSE package.json bundle/
+          mkdir dog.iconset
+          for n in 16 32 128 256 512; do
+            sips -z "$n" "$n" web/icon.png --out "dog.iconset/icon_${n}x${n}.png"
+            sips -z "$((2*n))" "$((2*n))" web/icon.png --out "dog.iconset/icon_${n}x${n}@2x.png"
+          done
+          iconutil -c icns dog.iconset
+          npx --yes --package=@electron/packager@20.3.1 electron-packager bundle "Golden Hour" --out=dist --arch=universal --platform=darwin --electron-version=45.3.3 --app-bundle-id=io.github.surendhargn.goldenHour --icon=dog.icns --overwrite
+          app='dist/Golden Hour-darwin-universal/Golden Hour.app'
+          lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/Golden Hour"
+          codesign --force --deep --sign - "$app"
+          codesign --verify --deep --strict "$app"
+          test -f "$app/Contents/Resources/app/web/life.js"
+          ditto -c -k --keepParent "$app" Golden-Hour-Mac.zip
+          unzip -tq Golden-Hour-Mac.zip
+          zip -j Golden-Hour-iPad.zip 'release/Golden Hour.pdf'
+          shasum -a 256 Golden-Hour-*.zip > SHA256SUMS
+      - name: Publish tested downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "golden-hour-${GITHUB_RUN_ID}" --target "$GITHUB_SHA" --title "Golden Hour" --notes-file release/notes.md Golden-Hour-*.zip SHA256SUMS
+

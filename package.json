@@ -1,7 +1,7 @@
 {
   "name": "golden-retriever",
-  "productName": "Golden Retriever",
-  "version": "1.0.0",
+  "productName": "Golden Hour",
+  "version": "2.0.0",
   "main": "mac/main.js",
   "private": true,
   "scripts": {
