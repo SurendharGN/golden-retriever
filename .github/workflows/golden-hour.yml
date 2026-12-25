@@ -1,11 +1,17 @@
 name: Golden Hour
 on:
   workflow_dispatch:
+    inputs:
+      machine:
+        description: Build host for the universal app
+        type: choice
+        options: [macos-15-intel, macos-latest, macos-26-intel]
+        default: macos-15-intel
 permissions:
   contents: write
 jobs:
   gift:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.machine }}
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v5
