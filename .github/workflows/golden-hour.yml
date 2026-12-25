@@ -33,7 +33,7 @@ jobs:
           iconutil -c icns dog.iconset
           npx --yes --package=@electron/packager@20.3.1 electron-packager bundle "Golden Hour" --out=dist --arch=universal --platform=darwin --electron-version=45.3.3 --app-bundle-id=io.github.surendhargn.goldenHour --icon=dog.icns --overwrite
           app='dist/Golden Hour-darwin-universal/Golden Hour.app'
-          lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/Golden Hour"
+          lipo "$app/Contents/MacOS/Golden Hour" -verify_arch arm64 x86_64
           codesign --force --deep --sign - "$app"
           codesign --verify --deep --strict "$app"
           test -s "$app/Contents/Resources/app.asar"
